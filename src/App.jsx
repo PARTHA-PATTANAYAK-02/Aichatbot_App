@@ -10,6 +10,7 @@ import { useIconHover } from "@animateicons/react";
 import {
   ArrowRightIcon,
   CheckIcon,
+  ChevronUpIcon,
   CircleStopIcon,
   CodeXmlIcon,
   CommandIcon,
@@ -71,6 +72,8 @@ const UI_THEMES = {
     headingGradientLight: "from-cyan-600 via-indigo-600 to-sky-700",
     buttonGradient: "linear-gradient(135deg, #06b6d4, #6366f1)",
     borderGradient: "linear-gradient(120deg, #22d3ee, #6366f1, #38bdf8, #22d3ee)",
+    beamColor1: "#22d3ee",
+    beamColor2: "#818cf8",
     auroraTopDark: "radial-gradient(circle, rgba(34,211,238,0.18), rgba(99,102,241,0.15) 55%, transparent 78%)",
     auroraBottomDark: "radial-gradient(circle, rgba(99,102,241,0.16), transparent 72%)",
     auroraTopLight: "radial-gradient(circle, rgba(6,182,212,0.16), rgba(99,102,241,0.14) 55%, transparent 78%)",
@@ -80,8 +83,12 @@ const UI_THEMES = {
     iconTextLight: "text-indigo-600",
     activeRowDark: "border-cyan-400/40 bg-cyan-500/10 text-white",
     activeRowLight: "border-indigo-300 bg-indigo-50 text-slate-900",
-    inlineCodeDark: "border-cyan-400/30 bg-cyan-950/60 text-cyan-200",
-    inlineCodeLight: "border-indigo-200 bg-indigo-50 text-indigo-900",
+    inlineCodeDark: "border-cyan-400/30 bg-cyan-950/75 text-cyan-200",
+    inlineCodeLight: "border-indigo-300 bg-indigo-100/90 text-indigo-950",
+    userBgDark: "linear-gradient(135deg, rgba(16, 38, 62, 0.48) 0%, rgba(34, 28, 72, 0.44) 100%)",
+    userBgLight: "linear-gradient(135deg, rgba(224, 242, 254, 0.62) 0%, rgba(224, 231, 255, 0.58) 100%)",
+    aiBgDark: "linear-gradient(165deg, rgba(24, 30, 46, 0.48) 0%, rgba(12, 16, 26, 0.54) 100%)",
+    aiBgLight: "linear-gradient(165deg, rgba(255, 255, 255, 0.68) 0%, rgba(241, 245, 249, 0.56) 100%)",
     quoteDark: "border-cyan-400 bg-cyan-500/10 text-zinc-100",
     quoteLight: "border-indigo-500 bg-indigo-50 text-slate-900",
     bulletDotDark: "bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.85)]",
@@ -103,6 +110,8 @@ const UI_THEMES = {
     headingGradientLight: "from-emerald-600 via-teal-600 to-cyan-700",
     buttonGradient: "linear-gradient(135deg, #10b981, #0d9488)",
     borderGradient: "linear-gradient(120deg, #34d399, #14b8a6, #22d3ee, #34d399)",
+    beamColor1: "#34d399",
+    beamColor2: "#2dd4bf",
     auroraTopDark: "radial-gradient(circle, rgba(16,185,129,0.18), rgba(20,184,166,0.14) 55%, transparent 78%)",
     auroraBottomDark: "radial-gradient(circle, rgba(20,184,166,0.15), transparent 72%)",
     auroraTopLight: "radial-gradient(circle, rgba(16,185,129,0.15), rgba(20,184,166,0.12) 55%, transparent 78%)",
@@ -112,8 +121,12 @@ const UI_THEMES = {
     iconTextLight: "text-emerald-700",
     activeRowDark: "border-emerald-400/40 bg-emerald-500/10 text-white",
     activeRowLight: "border-emerald-300 bg-emerald-50 text-slate-900",
-    inlineCodeDark: "border-emerald-400/30 bg-emerald-950/60 text-emerald-200",
-    inlineCodeLight: "border-emerald-200 bg-emerald-50 text-emerald-900",
+    inlineCodeDark: "border-emerald-400/30 bg-emerald-950/75 text-emerald-200",
+    inlineCodeLight: "border-emerald-300 bg-emerald-100/90 text-emerald-950",
+    userBgDark: "linear-gradient(135deg, rgba(12, 46, 40, 0.48) 0%, rgba(14, 48, 54, 0.44) 100%)",
+    userBgLight: "linear-gradient(135deg, rgba(209, 250, 229, 0.62) 0%, rgba(204, 251, 241, 0.58) 100%)",
+    aiBgDark: "linear-gradient(165deg, rgba(18, 34, 34, 0.48) 0%, rgba(10, 19, 21, 0.54) 100%)",
+    aiBgLight: "linear-gradient(165deg, rgba(255, 255, 255, 0.68) 0%, rgba(236, 253, 245, 0.56) 100%)",
     quoteDark: "border-emerald-400 bg-emerald-500/10 text-zinc-100",
     quoteLight: "border-emerald-600 bg-emerald-50 text-slate-900",
     bulletDotDark: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]",
@@ -135,6 +148,8 @@ const UI_THEMES = {
     headingGradientLight: "from-amber-600 via-orange-600 to-amber-700",
     buttonGradient: "linear-gradient(135deg, #f59e0b, #ea580c)",
     borderGradient: "linear-gradient(120deg, #fcd34d, #f59e0b, #fb923c, #fcd34d)",
+    beamColor1: "#fcd34d",
+    beamColor2: "#fb923c",
     auroraTopDark: "radial-gradient(circle, rgba(245,158,11,0.18), rgba(249,115,22,0.12) 55%, transparent 78%)",
     auroraBottomDark: "radial-gradient(circle, rgba(234,88,12,0.14), transparent 72%)",
     auroraTopLight: "radial-gradient(circle, rgba(245,158,11,0.16), rgba(249,115,22,0.10) 55%, transparent 78%)",
@@ -144,8 +159,12 @@ const UI_THEMES = {
     iconTextLight: "text-amber-700",
     activeRowDark: "border-amber-400/40 bg-amber-500/10 text-white",
     activeRowLight: "border-amber-300 bg-amber-50 text-slate-900",
-    inlineCodeDark: "border-amber-400/30 bg-amber-950/60 text-amber-200",
-    inlineCodeLight: "border-amber-200 bg-amber-50 text-amber-950",
+    inlineCodeDark: "border-amber-400/30 bg-amber-950/75 text-amber-200",
+    inlineCodeLight: "border-amber-300 bg-amber-100/90 text-amber-950",
+    userBgDark: "linear-gradient(135deg, rgba(52, 34, 14, 0.48) 0%, rgba(56, 26, 16, 0.44) 100%)",
+    userBgLight: "linear-gradient(135deg, rgba(254, 243, 199, 0.62) 0%, rgba(255, 237, 213, 0.58) 100%)",
+    aiBgDark: "linear-gradient(165deg, rgba(34, 27, 20, 0.48) 0%, rgba(16, 14, 12, 0.54) 100%)",
+    aiBgLight: "linear-gradient(165deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 251, 235, 0.56) 100%)",
     quoteDark: "border-amber-400 bg-amber-500/10 text-zinc-100",
     quoteLight: "border-amber-600 bg-amber-50 text-slate-900",
     bulletDotDark: "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)]",
@@ -167,6 +186,8 @@ const UI_THEMES = {
     headingGradientLight: "from-fuchsia-600 via-sky-600 to-indigo-600",
     buttonGradient: "linear-gradient(135deg, #d946ef, #0ea5e9)",
     borderGradient: "linear-gradient(120deg, #e879f9, #38bdf8, #818cf8, #e879f9)",
+    beamColor1: "#e879f9",
+    beamColor2: "#38bdf8",
     auroraTopDark: "radial-gradient(circle, rgba(217,70,239,0.17), rgba(56,189,248,0.15) 55%, transparent 78%)",
     auroraBottomDark: "radial-gradient(circle, rgba(56,189,248,0.15), transparent 72%)",
     auroraTopLight: "radial-gradient(circle, rgba(217,70,239,0.13), rgba(56,189,248,0.13) 55%, transparent 78%)",
@@ -176,8 +197,12 @@ const UI_THEMES = {
     iconTextLight: "text-fuchsia-700",
     activeRowDark: "border-fuchsia-400/40 bg-fuchsia-500/10 text-white",
     activeRowLight: "border-fuchsia-300 bg-fuchsia-50 text-slate-900",
-    inlineCodeDark: "border-fuchsia-400/30 bg-fuchsia-950/60 text-fuchsia-200",
-    inlineCodeLight: "border-fuchsia-200 bg-fuchsia-50 text-fuchsia-950",
+    inlineCodeDark: "border-fuchsia-400/30 bg-fuchsia-950/75 text-fuchsia-200",
+    inlineCodeLight: "border-fuchsia-300 bg-fuchsia-100/90 text-fuchsia-950",
+    userBgDark: "linear-gradient(135deg, rgba(50, 20, 62, 0.48) 0%, rgba(18, 36, 62, 0.44) 100%)",
+    userBgLight: "linear-gradient(135deg, rgba(250, 232, 255, 0.62) 0%, rgba(224, 242, 254, 0.58) 100%)",
+    aiBgDark: "linear-gradient(165deg, rgba(32, 22, 42, 0.48) 0%, rgba(14, 12, 24, 0.54) 100%)",
+    aiBgLight: "linear-gradient(165deg, rgba(255, 255, 255, 0.68) 0%, rgba(253, 244, 255, 0.56) 100%)",
     quoteDark: "border-fuchsia-400 bg-fuchsia-500/10 text-zinc-100",
     quoteLight: "border-fuchsia-600 bg-fuchsia-50 text-slate-900",
     bulletDotDark: "bg-fuchsia-400 shadow-[0_0_8px_rgba(232,121,249,0.85)]",
@@ -498,14 +523,14 @@ function EnergyOrb({ size = "lg", isActive = false, theme, isDark }) {
   return (
     <div
       className={`relative flex shrink-0 items-center justify-center select-none ${
-        isSmall ? "h-9 w-9" : "h-32 w-32 sm:h-36 sm:w-36"
+        isSmall ? "h-10 w-10" : "h-32 w-32 sm:h-36 sm:w-36"
       }`}
       aria-hidden="true"
     >
       {/* Reactive Ambient Bloom */}
       <div
         className={`spring-bounce absolute rounded-full transition-all duration-500 ${
-          isSmall ? "-inset-1.5 blur-md" : "-inset-5 blur-2xl"
+          isSmall ? "-inset-1 blur-md" : "-inset-5 blur-2xl"
         } ${isActive ? "scale-120 opacity-100" : "scale-100 opacity-75"}`}
         style={{
           background: isDark ? theme.orbBloomDark : theme.orbBloomLight,
@@ -580,14 +605,20 @@ function EnergyOrb({ size = "lg", isActive = false, theme, isDark }) {
 
         {/* Liquid-Chrome Morphing Sphere Core */}
         <div
-          className={`orb-liquid-sphere relative overflow-hidden ${
-            isSmall ? "h-5 w-5" : "h-18 w-18 sm:h-20 sm:w-20"
+          className={`relative overflow-hidden ${
+            isSmall
+              ? "h-6 w-6 rounded-full"
+              : "orb-liquid-sphere h-18 w-18 sm:h-20 sm:w-20"
           }`}
           style={{
             background: theme.orbCore,
-            boxShadow: isDark
-              ? "inset -10px -12px 22px rgba(9,9,11,0.88), inset 3px 3px 14px rgba(255,255,255,0.85), 0 0 28px rgba(34,211,238,0.3)"
-              : "inset -8px -10px 18px rgba(15,23,42,0.72), inset 3px 3px 12px rgba(255,255,255,0.9), 0 10px 24px rgba(15,23,42,0.22)",
+            boxShadow: isSmall
+              ? isDark
+                ? "inset -3px -4px 7px rgba(9,9,11,0.85), inset 1.5px 1.5px 4px rgba(255,255,255,0.85), 0 0 12px rgba(34,211,238,0.35)"
+                : "inset -3px -4px 7px rgba(15,23,42,0.65), inset 1.5px 1.5px 4px rgba(255,255,255,0.9), 0 4px 10px rgba(15,23,42,0.2)"
+              : isDark
+                ? "inset -10px -12px 22px rgba(9,9,11,0.88), inset 3px 3px 14px rgba(255,255,255,0.85), 0 0 28px rgba(34,211,238,0.3)"
+                : "inset -8px -10px 18px rgba(15,23,42,0.72), inset 3px 3px 12px rgba(255,255,255,0.9), 0 10px 24px rgba(15,23,42,0.22)",
             border: "1px solid rgba(255, 255, 255, 0.45)",
           }}
         >
@@ -648,7 +679,7 @@ function CodeBlock({ language, code }) {
 // High-Contrast Markdown Renderer (FormattedText)
 // ---------------------------------------------------------------------------
 function renderInline(text, theme, isDark) {
-  const tokens = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
+  const tokens = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*\n]+\*)/g);
   return tokens.map((token, idx) => {
     if (token.startsWith("`") && token.endsWith("`") && token.length > 2) {
       return (
@@ -670,6 +701,16 @@ function renderInline(text, theme, isDark) {
         >
           {token.slice(2, -2)}
         </strong>
+      );
+    }
+    if (token.startsWith("*") && token.endsWith("*") && token.length > 2) {
+      return (
+        <em
+          key={idx}
+          className={`italic ${isDark ? "text-zinc-200" : "text-slate-800"}`}
+        >
+          {token.slice(1, -1)}
+        </em>
       );
     }
     return token;
@@ -702,11 +743,12 @@ function FormattedText({ text, theme, isDark, isStreaming = false }) {
     const lines = raw.split("\n");
     const nodes = [];
     let bullets = [];
+    let numbered = [];
 
     const flushBullets = (idx) => {
       if (bullets.length === 0) return;
       nodes.push(
-        <ul key={`${segKey}-ul-${idx}`} className="my-2.5 space-y-1.5 pl-1">
+        <ul key={`${segKey}-ul-${idx}`} className="my-2.5 space-y-2 pl-1">
           {bullets.map((b, i) => (
             <li key={i} className="flex items-start gap-2.5 leading-relaxed">
               <span
@@ -714,7 +756,7 @@ function FormattedText({ text, theme, isDark, isStreaming = false }) {
                   isDark ? theme.bulletDotDark : theme.bulletDotLight
                 }`}
               />
-              <span>{renderInline(b, theme, isDark)}</span>
+              <span className="min-w-0 flex-1">{renderInline(b, theme, isDark)}</span>
             </li>
           ))}
         </ul>
@@ -722,29 +764,81 @@ function FormattedText({ text, theme, isDark, isStreaming = false }) {
       bullets = [];
     };
 
+    const flushNumbered = (idx) => {
+      if (numbered.length === 0) return;
+      nodes.push(
+        <ol key={`${segKey}-ol-${idx}`} className="my-2.5 space-y-2 pl-0.5">
+          {numbered.map((item, i) => (
+            <li key={i} className="flex items-start gap-2.5 leading-relaxed">
+              <span
+                className={`mt-0.5 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md border px-1 font-mono text-[11px] font-bold ${
+                  isDark ? theme.inlineCodeDark : theme.inlineCodeLight
+                }`}
+              >
+                {item.num}
+              </span>
+              <span className="min-w-0 flex-1">
+                {renderInline(item.content, theme, isDark)}
+              </span>
+            </li>
+          ))}
+        </ol>
+      );
+      numbered = [];
+    };
+
     lines.forEach((line, idx) => {
       const trimmed = line.trim();
       const bulletMatch = trimmed.match(/^(?:•|-|\*)\s+(.*)$/);
-      const headingMatch = trimmed.match(/^###\s+(.*)$/);
+      const numberedMatch = trimmed.match(/^(\d+)\.\s+(.*)$/);
+      const headingMatch = trimmed.match(/^(#{1,6})\s+(.*)$/);
       const quoteMatch = trimmed.match(/^>\s+(.*)$/);
+      const hrMatch = trimmed.match(/^(?:---|\*\*\*|___)\s*$/);
 
       if (bulletMatch) {
+        flushNumbered(idx);
         bullets.push(bulletMatch[1]);
         return;
       }
 
+      if (numberedMatch) {
+        flushBullets(idx);
+        numbered.push({ num: numberedMatch[1], content: numberedMatch[2] });
+        return;
+      }
+
       flushBullets(idx);
+      flushNumbered(idx);
       if (!trimmed) return;
 
+      if (hrMatch) {
+        nodes.push(
+          <hr
+            key={`${segKey}-hr-${idx}`}
+            className={`my-3.5 border-0 border-t ${
+              isDark ? "border-white/10" : "border-slate-200"
+            }`}
+          />
+        );
+        return;
+      }
+
       if (headingMatch) {
+        const level = headingMatch[1].length;
+        const sizeClass =
+          level <= 2
+            ? "mt-4 mb-2 text-lg font-bold"
+            : level === 3
+              ? "mt-3.5 mb-1.5 text-base font-bold"
+              : "mt-3 mb-1 text-[15px] font-semibold";
         nodes.push(
           <h3
-            key={`${segKey}-h3-${idx}`}
-            className={`mt-3 mb-1.5 text-base font-bold tracking-tight ${
+            key={`${segKey}-h-${idx}`}
+            className={`${sizeClass} tracking-tight ${
               isDark ? "text-white" : "text-slate-950"
             }`}
           >
-            {renderInline(headingMatch[1], theme, isDark)}
+            {renderInline(headingMatch[2], theme, isDark)}
           </h3>
         );
         return;
@@ -772,6 +866,7 @@ function FormattedText({ text, theme, isDark, isStreaming = false }) {
     });
 
     flushBullets(lines.length);
+    flushNumbered(lines.length);
     return nodes;
   };
 
@@ -863,6 +958,7 @@ export default function App() {
   const [isListening, setIsListening] = useState(false);
 
   const inputRef = useRef(null);
+  const mirrorRef = useRef(null);
   const fileInputRef = useRef(null);
   const chatEndRef = useRef(null);
   const profileBoxRef = useRef(null);
@@ -1206,17 +1302,20 @@ export default function App() {
       {/* Self-Contained Bouncy Spring Physics & 3D EnergyOrb Keyframes */}
       <style>{`
         .spring-bounce {
-          transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+          transition-timing-function: cubic-bezier(0.22, 1.85, 0.45, 1);
         }
 
         @keyframes popSpring {
           0% {
             opacity: 0;
-            transform: scale(0.88) translateY(12px);
+            transform: scale(0.76) translateY(18px);
           }
-          65% {
+          55% {
             opacity: 1;
-            transform: scale(1.025) translateY(-2px);
+            transform: scale(1.06) translateY(-4px);
+          }
+          78% {
+            transform: scale(0.985) translateY(1.5px);
           }
           100% {
             opacity: 1;
@@ -1225,7 +1324,7 @@ export default function App() {
         }
 
         .animate-pop-spring {
-          animation: popSpring 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+          animation: popSpring 0.56s cubic-bezier(0.22, 1.75, 0.45, 1) both;
         }
 
         @keyframes liquidChromeMorph {
@@ -1371,6 +1470,50 @@ export default function App() {
           animation: welcomeBar 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
+        @keyframes charGlowBounce {
+          0% {
+            opacity: 0;
+            transform: translateY(10px) scale(0.55);
+            text-shadow: 0 0 16px var(--char-glow, #22d3ee), 0 0 8px var(--char-glow, #22d3ee);
+          }
+          55% {
+            opacity: 1;
+            transform: translateY(-4px) scale(1.24);
+            text-shadow: 0 0 14px var(--char-glow, #22d3ee);
+          }
+          80% {
+            transform: translateY(1.5px) scale(0.96);
+            text-shadow: 0 0 6px var(--char-glow, #22d3ee);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            text-shadow: none;
+          }
+        }
+        .char-glow-bounce {
+          animation: charGlowBounce 0.34s cubic-bezier(0.22, 1.85, 0.45, 1) both;
+        }
+        .input-sync-font {
+          font-kerning: none;
+          font-variant-ligatures: none;
+        }
+
+        .input-pill-box:focus-within {
+          border-color: var(--focus-glow, #22d3ee) !important;
+          box-shadow: 0 0 24px -3px var(--focus-glow, #22d3ee), 0 0 0 1px var(--focus-glow, #22d3ee) !important;
+        }
+
+        /* Ensure all clickable controls use pointer cursor */
+        button:not(:disabled),
+        a[href],
+        [role="button"] {
+          cursor: pointer;
+        }
+        button:disabled {
+          cursor: not-allowed;
+        }
+
         /* Clean custom thin scrollbars */
         ::-webkit-scrollbar {
           width: 5px;
@@ -1493,32 +1636,39 @@ export default function App() {
               onClick={() => setSidebarOpen(true)}
               className={`spring-bounce inline-flex h-10 w-10 items-center justify-center rounded-2xl border backdrop-blur-2xl transition duration-300 hover:scale-110 active:scale-95 ${
                 isDark
-                  ? "border-white/10 bg-zinc-950/80 text-zinc-100 shadow-lg hover:border-white/25"
-                  : "border-slate-200 bg-white/90 text-slate-900 shadow-md hover:border-slate-300"
+                  ? "border-white/12 bg-zinc-950/50 text-zinc-100 shadow-lg hover:border-white/25"
+                  : "border-slate-300/80 bg-white/70 text-slate-900 shadow-md hover:border-slate-400"
               }`}
               aria-label="Open Novi sidebar"
             />
           </div>
 
           {/* Mobile Backdrop */}
-          {sidebarOpen && (
-            <div
-              className="fixed inset-0 z-30 bg-black/50 backdrop-blur-xs lg:hidden"
-              onClick={() => setSidebarOpen(false)}
-            />
-          )}
+          <div
+            className={`fixed inset-0 z-30 bg-black/50 backdrop-blur-xs transition-opacity duration-300 lg:hidden ${
+              sidebarOpen
+                ? "pointer-events-auto opacity-100"
+                : "pointer-events-none opacity-0"
+            }`}
+            onClick={() => setSidebarOpen(false)}
+          />
 
           {/* Detached Floating Glass Sidebar */}
           <aside
             className={`spring-bounce fixed inset-y-0 left-0 z-40 my-3 ml-3 flex w-72 flex-col rounded-3xl border p-4 backdrop-blur-2xl transition-all duration-500 lg:relative lg:inset-auto ${
               sidebarOpen
-                ? "animate-pop-spring translate-x-0 scale-100 opacity-100"
-                : "pointer-events-none -translate-x-[115%] scale-95 opacity-0 lg:ml-0 lg:w-0 lg:overflow-hidden lg:border-0 lg:p-0"
+                ? "translate-x-0 scale-100 opacity-100"
+                : "pointer-events-none -translate-x-[120%] scale-95 opacity-100 lg:ml-0 lg:w-0 lg:overflow-hidden lg:border-0 lg:p-0 lg:opacity-0"
             } ${
               isDark
-                ? "border-white/10 bg-zinc-950/75 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.9)]"
-                : "border-slate-200/90 bg-white/85 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.14)]"
+                ? "border-white/12 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)]"
+                : "border-slate-300/80 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.9)]"
             }`}
+            style={{
+              background: isDark
+                ? "linear-gradient(165deg, rgba(20, 24, 36, 0.44) 0%, rgba(10, 12, 18, 0.52) 100%)"
+                : "linear-gradient(165deg, rgba(255, 255, 255, 0.68) 0%, rgba(244, 246, 250, 0.56) 100%)",
+            }}
             aria-label="Novi Sidebar"
           >
         {/* Brand Header */}
@@ -1674,31 +1824,47 @@ export default function App() {
             <div
               className={`animate-pop-spring absolute right-0 bottom-full left-0 z-50 mb-2.5 rounded-2xl border p-3.5 backdrop-blur-2xl ${
                 isDark
-                  ? "border-white/15 bg-zinc-900/95 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.9)]"
-                  : "border-slate-200 bg-white/95 shadow-[0_20px_45px_-12px_rgba(15,23,42,0.18)]"
+                  ? "border-white/15 bg-zinc-950/75 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.9)]"
+                  : "border-slate-300/80 bg-white/80 shadow-[0_20px_45px_-12px_rgba(15,23,42,0.18)]"
               }`}
             >
-              {/* Dark / Light Mode Toggle */}
+              {/* Dark / Light Mode Animated Toggle Switch */}
               <AnimatedButton
-                icon={isDark ? SunIcon : MoonStarIcon}
+                icon={isDark ? MoonStarIcon : SunIcon}
                 iconSize={16}
-                iconClassName={isDark ? "text-amber-300" : "text-indigo-600"}
+                iconClassName={`animate-pop-spring ${
+                  isDark ? activeTheme.iconTextDark : "text-amber-500"
+                }`}
                 onClick={() => setIsDark((p) => !p)}
-                className={`spring-bounce flex w-full items-center justify-between rounded-xl border px-3 py-2 text-xs font-semibold transition duration-300 hover:scale-[1.02] active:scale-95 ${
+                className={`spring-bounce flex w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2 text-xs font-semibold transition duration-300 hover:scale-[1.02] active:scale-[0.97] ${
                   isDark
-                    ? "border-white/10 bg-white/5 text-zinc-100 hover:border-white/20"
-                    : "border-slate-200 bg-slate-50 text-slate-900 hover:border-slate-300"
+                    ? "border-white/10 bg-white/[0.05] text-zinc-100 hover:border-white/25 hover:bg-white/[0.08]"
+                    : "border-slate-200 bg-white/70 text-slate-900 hover:border-slate-300 hover:bg-white"
                 }`}
               >
                 <span className="flex-1 text-left">
-                  {isDark ? "Obsidian Dark" : "Alabaster Light"}
+                  {isDark ? "Dark Mode" : "Light Mode"}
                 </span>
                 <span
-                  className={`rounded-md px-1.5 py-0.5 text-[10px] ${
-                    isDark ? "bg-white/10 text-zinc-300" : "bg-slate-200 text-slate-700"
+                  className={`spring-bounce relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border p-0.5 transition-colors duration-300 ${
+                    isDark
+                      ? "border-white/15 bg-zinc-900/90"
+                      : "border-slate-300 bg-slate-200/90"
                   }`}
                 >
-                  Switch
+                  <span
+                    className={`spring-bounce h-4.5 w-4.5 rounded-full shadow-md transition-transform duration-500 ${
+                      isDark ? "translate-x-5" : "translate-x-0"
+                    }`}
+                    style={{
+                      background: isDark
+                        ? activeTheme.buttonGradient
+                        : "linear-gradient(135deg, #fbbf24, #f59e0b)",
+                      boxShadow: isDark
+                        ? `0 0 10px ${activeTheme.beamColor1}`
+                        : "0 0 10px rgba(245, 158, 11, 0.55)",
+                    }}
+                  />
                 </span>
               </AnimatedButton>
 
@@ -1799,32 +1965,46 @@ export default function App() {
             </div>
           )}
 
-          <AnimatedButton
-            icon={UserRoundIcon}
-            iconSize={17}
-            iconClassName={
-              isDark ? activeTheme.iconTextDark : activeTheme.iconTextLight
-            }
-            onClick={() => setProfileOpen((p) => !p)}
-            className={`spring-bounce flex w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition duration-300 hover:scale-[1.02] active:scale-[0.98] ${
-              isDark
-                ? "border-white/10 bg-white/[0.04] text-zinc-100 hover:border-white/20"
-                : "border-slate-200 bg-slate-50 text-slate-900 hover:border-slate-300"
-            }`}
-          >
-            <div className="min-w-0 flex-1">
-              <div className="text-xs font-semibold">Profile</div>
-            </div>
-          </AnimatedButton>
+          <div className="flex items-center justify-between">
+            <AnimatedButton
+              icon={UserRoundIcon}
+              iconSize={15}
+              iconClassName={
+                isDark ? activeTheme.iconTextDark : activeTheme.iconTextLight
+              }
+              onClick={() => setProfileOpen((p) => !p)}
+              className={`spring-bounce group inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold backdrop-blur-xl transition duration-300 hover:scale-105 active:scale-95 ${
+                profileOpen
+                  ? isDark
+                    ? "border-white/30 bg-white/12 text-white shadow-[0_0_20px_rgba(34,211,238,0.2)]"
+                    : "border-slate-400 bg-white/90 text-slate-900 shadow-md"
+                  : isDark
+                    ? "border-white/12 bg-white/[0.04] text-zinc-100 hover:border-white/25 hover:bg-white/[0.09]"
+                    : "border-slate-300/80 bg-white/60 text-slate-900 hover:border-slate-400 hover:bg-white/85"
+              }`}
+            >
+              <span>Profile</span>
+              <ChevronUpIcon
+                size={14}
+                className={`spring-bounce transition-transform duration-300 ${
+                  profileOpen ? "rotate-180" : "group-hover:-translate-y-0.5"
+                }`}
+              />
+            </AnimatedButton>
+          </div>
         </div>
       </aside>
 
-      {/* Full-Bleed Main Workspace (No Top Bar) */}
-      <main className="relative z-10 flex min-w-0 flex-1 flex-col px-3 sm:px-6">
-        <div className="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col">
+      {/* Full-Bleed Main Workspace (No Top Bar, Balanced Side Margins) */}
+      <main
+        className={`relative z-10 flex min-w-0 flex-1 flex-col transition-all duration-300 ${
+          sidebarOpen ? "px-4 sm:px-8" : "px-4 sm:px-10 lg:px-16"
+        }`}
+      >
+        <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col">
           {messages.length === 0 ? (
-            /* Empty State Centerpiece — fits cleanly on one screen with staggered bouncy mount */
-            <section className="flex flex-1 flex-col items-center justify-center overflow-y-auto sm:overflow-hidden px-2 pt-3 pb-24 text-center">
+            /* Empty State Centerpiece — fits cleanly on one screen on both mobile & desktop */
+            <section className="flex flex-1 flex-col items-center justify-center overflow-hidden px-1 pt-8 pb-24 text-center sm:px-2 sm:pt-3">
               <div className="animate-pop-spring" style={{ animationDelay: "40ms" }}>
                 <EnergyOrb
                   size="lg"
@@ -1836,7 +2016,7 @@ export default function App() {
 
               {/* Bold Gradient Heading */}
               <h1
-                className={`animate-pop-spring mt-4 bg-gradient-to-r bg-clip-text text-2xl font-extrabold tracking-tight text-transparent sm:text-4xl ${
+                className={`animate-pop-spring mt-4 bg-gradient-to-r bg-clip-text text-[1.45rem] font-extrabold tracking-tight text-transparent sm:text-4xl ${
                   isDark ? activeTheme.headingGradient : activeTheme.headingGradientLight
                 }`}
                 style={{ animationDelay: "110ms" }}
@@ -1844,91 +2024,149 @@ export default function App() {
                 How can I illuminate your ideas?
               </h1>
 
-              {/* 2x2 Grid of Bouncy 3D Glass Suggestion Cards */}
-              <div className="mt-5 grid w-full max-w-2xl grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
+              {/* 2x2 Grid of Compact Transparent Frosted Glass Suggestion Cards */}
+              <div className="mt-4 grid w-full max-w-3xl grid-cols-2 gap-2 sm:mt-5 sm:gap-3.5">
                 {SUGGESTIONS.map((item, idx) => (
                   <AnimatedButton
                     key={item.id}
                     icon={item.icon}
-                    iconSize={18}
+                    iconSize={16}
                     iconClassName={
                       isDark ? activeTheme.iconTextDark : activeTheme.iconTextLight
                     }
                     onClick={() => runPrompt(item.prompt)}
                     style={{ animationDelay: `${170 + idx * 65}ms` }}
-                    className={`spring-bounce animate-pop-spring flex items-start gap-3 rounded-2xl border px-4 py-3 text-left backdrop-blur-2xl transition duration-300 hover:-translate-y-1 hover:scale-[1.02] active:scale-[0.98] ${
+                    className={`spring-bounce animate-pop-spring group flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:scale-[1.03] active:scale-[0.96] sm:gap-3.5 sm:rounded-2xl sm:px-4 sm:py-3.5 ${
                       isDark
-                        ? "border-white/10 bg-zinc-900/80 text-zinc-100 shadow-[0_16px_36px_-14px_rgba(0,0,0,0.85)] hover:border-white/25"
-                        : "border-slate-200 bg-white/95 text-slate-900 shadow-[0_14px_30px_-14px_rgba(15,23,42,0.12)] hover:border-slate-300"
+                        ? "border-white/10 bg-white/[0.03] text-zinc-100 hover:border-white/25 hover:bg-white/[0.07]"
+                        : "border-slate-300/70 bg-white/40 text-slate-900 hover:border-slate-400 hover:bg-white/70"
                     }`}
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="text-sm font-semibold">{item.title}</div>
+                      <div className="truncate text-xs font-semibold sm:text-sm">
+                        {item.title}
+                      </div>
                       <div
-                        className={`mt-0.5 text-xs leading-snug ${
-                          isDark ? "text-zinc-300" : "text-slate-600"
+                        className={`mt-0.5 hidden text-xs leading-snug sm:block ${
+                          isDark ? "text-zinc-300/90" : "text-slate-600"
                         }`}
                       >
                         {item.subtitle}
                       </div>
                     </div>
+                    <ArrowRightIcon
+                      size={15}
+                      className={`spring-bounce hidden shrink-0 -translate-x-1 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-80 sm:block ${
+                        isDark ? activeTheme.iconTextDark : activeTheme.iconTextLight
+                      }`}
+                    />
                   </AnimatedButton>
                 ))}
               </div>
             </section>
           ) : (
             /* Rich Chat Feed */
-            <section className="flex-1 space-y-5 overflow-y-auto px-1 pt-14 pb-32 lg:pt-6">
+            <section className="flex-1 space-y-5 overflow-y-auto px-3 pt-16 pb-36 sm:px-5 lg:pt-6">
               {messages.map((msg, idx) => {
                 const isUser = msg.role === "user";
                 const isLast = idx === messages.length - 1;
 
-                return (
+                return isUser ? (
+                  /* Redesigned User Message Box */
                   <div
                     key={msg.id}
-                    className={`animate-pop-spring flex items-start gap-3 ${
-                      isUser ? "justify-end" : "justify-start"
-                    }`}
+                    className="animate-pop-spring flex justify-end"
                   >
-                    {!isUser && (
-                      <div className="mt-1 hidden sm:block">
-                        <EnergyOrb
-                          size="sm"
-                          isActive={streamingMsgId === msg.id}
-                          theme={activeTheme}
-                          isDark={isDark}
-                        />
-                      </div>
-                    )}
-
                     <div
-                      className={`max-w-[92%] rounded-3xl border px-4 py-3.5 backdrop-blur-2xl sm:max-w-[82%] ${
-                        isUser
-                          ? isDark
-                            ? "border-white/15 bg-zinc-900/90 text-white shadow-lg"
-                            : "border-slate-300 bg-white text-slate-900 shadow-sm"
-                          : isDark
-                            ? "border-white/10 bg-zinc-900/80 text-zinc-100 shadow-xl"
-                            : "border-slate-200 bg-white/95 text-slate-900 shadow-md"
-                      }`}
+                      className="max-w-[85%] rounded-3xl rounded-br-md p-[1px] shadow-lg sm:max-w-[68%]"
+                      style={{ backgroundImage: activeTheme.borderGradient }}
                     >
-                      <div className="mb-1.5 flex items-center justify-between gap-4">
-                        <span
-                          className={`text-[11px] font-bold uppercase tracking-wider ${
-                            isUser
-                              ? isDark
+                      <div
+                        className={`rounded-[calc(1.5rem-1px)] rounded-br-[5px] px-4 py-3 backdrop-blur-2xl ${
+                          isDark ? "text-zinc-100" : "text-slate-900"
+                        }`}
+                        style={{
+                          background: isDark
+                            ? activeTheme.userBgDark
+                            : activeTheme.userBgLight,
+                        }}
+                      >
+                        <div className="mb-1 flex items-center justify-between gap-4">
+                          <span
+                            className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider ${
+                              isDark
                                 ? activeTheme.iconTextDark
                                 : activeTheme.iconTextLight
-                              : isDark
-                                ? "text-zinc-300"
-                                : "text-slate-700"
-                          }`}
-                        >
-                          {isUser ? "You" : "Novi AI"}
-                        </span>
+                            }`}
+                          >
+                            <UserRoundIcon size={12} />
+                            You
+                          </span>
+                          {msg.timestamp && (
+                            <span
+                              className={`text-[10px] ${
+                                isDark ? "text-zinc-400" : "text-slate-500"
+                              }`}
+                            >
+                              {formatTime(msg.timestamp)}
+                            </span>
+                          )}
+                        </div>
+                        <FormattedText
+                          text={msg.text}
+                          theme={activeTheme}
+                          isDark={isDark}
+                          isStreaming={false}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  /* Redesigned Editorial AI Response Box */
+                  <div key={msg.id} className="animate-pop-spring flex justify-start">
+                    <div
+                      className={`w-full overflow-hidden rounded-3xl rounded-tl-md border backdrop-blur-2xl ${
+                        isDark
+                          ? "border-white/12 text-zinc-100 shadow-[0_22px_52px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.07)]"
+                          : "border-slate-300/80 text-slate-900 shadow-[0_18px_42px_-14px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,1)]"
+                      }`}
+                      style={{
+                        background: isDark
+                          ? activeTheme.aiBgDark
+                          : activeTheme.aiBgLight,
+                      }}
+                    >
+                      {/* AI Card Header Strip */}
+                      <div
+                        className={`flex items-center justify-between border-b px-4 py-2.5 sm:px-5 ${
+                          isDark
+                            ? "border-white/8 bg-white/[0.02]"
+                            : "border-slate-200/80 bg-slate-50/70"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <EnergyOrb
+                            size="sm"
+                            isActive={streamingMsgId === msg.id}
+                            theme={activeTheme}
+                            isDark={isDark}
+                          />
+                          <span className="text-xs font-bold tracking-wide">
+                            Novi AI
+                          </span>
+                          <span
+                            className={`hidden rounded-full border px-2 py-0.5 text-[10px] font-medium sm:inline-block ${
+                              isDark
+                                ? "border-white/10 bg-white/5 text-zinc-300"
+                                : "border-slate-200 bg-white text-slate-600"
+                            }`}
+                          >
+                            {activeTheme.name}
+                          </span>
+                        </div>
                         {msg.timestamp && (
                           <span
-                            className={`text-[11px] ${
+                            className={`text-[11px] font-medium ${
                               isDark ? "text-zinc-400" : "text-slate-500"
                             }`}
                           >
@@ -1937,17 +2175,23 @@ export default function App() {
                         )}
                       </div>
 
-                      <FormattedText
-                        text={msg.text}
-                        theme={activeTheme}
-                        isDark={isDark}
-                        isStreaming={streamingMsgId === msg.id}
-                      />
+                      {/* AI Card Markdown Body */}
+                      <div className="px-4 py-3.5 sm:px-5 sm:py-4">
+                        <FormattedText
+                          text={msg.text}
+                          theme={activeTheme}
+                          isDark={isDark}
+                          isStreaming={streamingMsgId === msg.id}
+                        />
+                      </div>
 
-                      {!isUser && msg.complete && (
+                      {/* AI Card Action Footer */}
+                      {msg.complete && (
                         <div
-                          className={`mt-3 flex flex-wrap items-center gap-1.5 border-t pt-2.5 ${
-                            isDark ? "border-white/10" : "border-slate-200"
+                          className={`flex flex-wrap items-center gap-1.5 border-t px-4 py-2.5 sm:px-5 ${
+                            isDark
+                              ? "border-white/8 bg-white/[0.02]"
+                              : "border-slate-200/80 bg-slate-50/60"
                           }`}
                         >
                           <AnimatedButton
@@ -1957,7 +2201,7 @@ export default function App() {
                             className={`spring-bounce inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-medium transition duration-300 hover:scale-105 active:scale-95 ${
                               isDark
                                 ? "border-white/10 bg-white/5 text-zinc-200 hover:border-white/25"
-                                : "border-slate-200 bg-slate-50 text-slate-800 hover:border-slate-300"
+                                : "border-slate-200 bg-white text-slate-800 hover:border-slate-300"
                             }`}
                           >
                             <span>{copiedId === msg.id ? "Copied" : "Copy"}</span>
@@ -1972,7 +2216,7 @@ export default function App() {
                                 ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-400"
                                 : isDark
                                   ? "border-white/10 bg-white/5 text-zinc-300 hover:text-white"
-                                  : "border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-950"
+                                  : "border-slate-200 bg-white text-slate-700 hover:text-slate-950"
                             }`}
                             aria-label="Thumbs up"
                           />
@@ -1986,7 +2230,7 @@ export default function App() {
                                 ? "border-rose-400/60 bg-rose-500/20 text-rose-400"
                                 : isDark
                                   ? "border-white/10 bg-white/5 text-zinc-300 hover:text-white"
-                                  : "border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-950"
+                                  : "border-slate-200 bg-white text-slate-700 hover:text-slate-950"
                             }`}
                             aria-label="Thumbs down"
                           />
@@ -1999,7 +2243,7 @@ export default function App() {
                               className={`spring-bounce ml-auto inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-medium transition duration-300 hover:scale-105 active:scale-95 ${
                                 isDark
                                   ? "border-white/10 bg-white/5 text-zinc-200 hover:border-white/25"
-                                  : "border-slate-200 bg-slate-50 text-slate-800 hover:border-slate-300"
+                                  : "border-slate-200 bg-white text-slate-800 hover:border-slate-300"
                               }`}
                             >
                               <span>Regenerate</span>
@@ -2048,8 +2292,8 @@ export default function App() {
 
       {/* Floating Pill-Shaped Input Dock (aligned dynamically with sidebar state) */}
       <div
-        className={`spring-bounce pointer-events-none fixed inset-x-0 bottom-0 z-20 flex justify-center px-3 pt-10 pb-4 transition-all duration-500 sm:px-6 ${
-          sidebarOpen ? "lg:pl-[19.5rem]" : ""
+        className={`spring-bounce pointer-events-none fixed inset-x-0 bottom-0 z-20 flex justify-center px-4 pt-10 pb-4 transition-all duration-500 ${
+          sidebarOpen ? "sm:px-8 lg:pl-[19.5rem]" : "sm:px-10 lg:px-16"
         }`}
         style={{
           background: isDark
@@ -2058,7 +2302,7 @@ export default function App() {
         }}
       >
         <div
-          className="animate-pop-spring pointer-events-auto w-full max-w-3xl"
+          className="animate-pop-spring pointer-events-auto w-full max-w-5xl"
           style={{ animationDelay: "260ms" }}
         >
           {attachedFile && (
@@ -2081,16 +2325,15 @@ export default function App() {
             </div>
           )}
 
-          {/* Animated 1.5px Gradient Border Matching Active Accent Theme */}
+          {/* Clean Frosted Pill Input Dock with Focus Border Glow */}
           <div
-            className="novi-grad-border rounded-full p-[1.5px] shadow-[0_14px_38px_-10px_rgba(0,0,0,0.45)] transition-shadow duration-300 focus-within:shadow-[0_0_32px_rgba(99,102,241,0.45)]"
-            style={{ backgroundImage: activeTheme.borderGradient }}
+            style={{ "--focus-glow": activeTheme.beamColor1 }}
+            className={`input-pill-box flex items-end gap-2 rounded-[28px] border px-3 py-2 backdrop-blur-2xl transition-all duration-300 ${
+              isDark
+                ? "border-white/15 bg-zinc-950/75 shadow-[0_14px_38px_-10px_rgba(0,0,0,0.65)]"
+                : "border-slate-300/90 bg-white/85 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)]"
+            }`}
           >
-            <div
-              className={`flex items-end gap-2 rounded-full px-3 py-2 backdrop-blur-2xl ${
-                isDark ? "bg-zinc-950/95" : "bg-white/95"
-              }`}
-            >
               <input
                 ref={fileInputRef}
                 type="file"
@@ -2111,25 +2354,61 @@ export default function App() {
                 aria-label="Attach file"
               />
 
-              <textarea
-                ref={inputRef}
-                rows={1}
-                value={input}
-                onChange={handleInputChange}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    runPrompt(input);
-                  }
-                }}
-                placeholder={isListening ? "Listening…" : "Ask Novi anything…"}
-                disabled={isBusy}
-                className={`max-h-32 flex-1 resize-none bg-transparent py-2 text-[15px] leading-snug outline-none ${
-                  isDark
-                    ? "text-zinc-100 placeholder:text-zinc-400"
-                    : "text-slate-900 placeholder:text-slate-500"
-                }`}
-              />
+              <div className="relative min-w-0 flex-1">
+                {input.length > 0 && (
+                  <div
+                    ref={mirrorRef}
+                    aria-hidden="true"
+                    className={`input-sync-font pointer-events-none absolute inset-0 max-h-32 overflow-hidden whitespace-pre-wrap break-words py-2 text-[15px] leading-snug ${
+                      isDark ? "text-zinc-100" : "text-slate-900"
+                    }`}
+                  >
+                    <span>{input.slice(0, -1)}</span>
+                    {input.slice(-1) === "\n" ? (
+                      "\n\u200b"
+                    ) : input.slice(-1) === " " ? (
+                      " "
+                    ) : (
+                      <span
+                        key={input.length}
+                        className="char-glow-bounce inline-block"
+                        style={{ "--char-glow": activeTheme.beamColor1 }}
+                      >
+                        {input.slice(-1)}
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                <textarea
+                  ref={inputRef}
+                  rows={1}
+                  value={input}
+                  onChange={handleInputChange}
+                  onScroll={(e) => {
+                    if (mirrorRef.current) {
+                      mirrorRef.current.scrollTop = e.target.scrollTop;
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      runPrompt(input);
+                    }
+                  }}
+                  placeholder={isListening ? "Listening…" : "Ask Novi anything…"}
+                  disabled={isBusy}
+                  className={`input-sync-font relative z-10 block max-h-32 w-full resize-none bg-transparent py-2 text-[15px] leading-snug outline-none ${
+                    input.length > 0
+                      ? isDark
+                        ? "text-transparent caret-cyan-300 selection:bg-cyan-400/25"
+                        : "text-transparent caret-indigo-600 selection:bg-indigo-500/20"
+                      : isDark
+                        ? "text-zinc-100 placeholder:text-zinc-400"
+                        : "text-slate-900 placeholder:text-slate-500"
+                  }`}
+                />
+              </div>
 
               <AnimatedButton
                 icon={isListening ? MicOffIcon : MicIcon}
@@ -2165,7 +2444,6 @@ export default function App() {
                 />
               )}
             </div>
-          </div>
         </div>
       </div>
         </>
