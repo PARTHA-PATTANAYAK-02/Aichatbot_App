@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  CheckIcon,
   ChevronUpIcon,
   CommandIcon,
   GithubIcon,
@@ -9,6 +10,7 @@ import {
   MessageSquareIcon,
   PanelLeftCloseIcon,
   PanelLeftOpenIcon,
+  PencilIcon,
   PlusIcon,
   Trash2Icon,
   TwitterIcon,
@@ -31,13 +33,39 @@ export default function SidebarRail({
   onSelectChat,
   onNewSession,
   onDeleteChat,
+  onRenameChat,
   historyOpen,
   setHistoryOpen,
   isBusy,
 }) {
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [confirmDeleteChat, setConfirmDeleteChat] = useState(null);
+  const [editingChatId, setEditingChatId] = useState(null);
+  const [editingTitle, setEditingTitle] = useState("");
   const popoverRef = useRef(null);
+  const renameInputRef = useRef(null);
+
+  const startRename = (chat) => {
+    setEditingChatId(chat.id);
+    setEditingTitle(chat.title);
+    setTimeout(() => {
+      renameInputRef.current?.focus();
+      renameInputRef.current?.select();
+    }, 10);
+  };
+
+  const commitRename = () => {
+    if (editingChatId && editingTitle.trim()) {
+      onRenameChat?.(editingChatId, editingTitle);
+    }
+    setEditingChatId(null);
+    setEditingTitle("");
+  };
+
+  const cancelRename = () => {
+    setEditingChatId(null);
+    setEditingTitle("");
+  };
 
   useEffect(() => {
     if (!popoverOpen) return;
@@ -153,6 +181,7 @@ export default function SidebarRail({
               onClick={(e) => {
                 e.stopPropagation();
                 setPopoverOpen(false);
+                cancelRename();
                 setHistoryOpen((o) => !o);
               }}
               className={`spring-bounce hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 hover:scale-110 active:scale-90 lg:inline-flex ${
@@ -259,6 +288,7 @@ export default function SidebarRail({
                 ) : (
                   chats.map((chat) => {
                     const isActive = chat.id === activeChatId;
+                    const isEditing = editingChatId === chat.id;
                     return (
                       <div
                         key={chat.id}
@@ -266,15 +296,20 @@ export default function SidebarRail({
                         tabIndex={0}
                         onClick={(e) => {
                           e.stopPropagation();
-                          onSelectChat(chat.id);
+                          if (!isEditing) onSelectChat(chat.id);
+                        }}
+                        onDoubleClick={(e) => {
+                          e.stopPropagation();
+                          startRename(chat);
                         }}
                         onKeyDown={(e) => {
+                          if (isEditing) return;
                           if (e.key === "Enter" || e.key === " ") {
                             e.preventDefault();
                             onSelectChat(chat.id);
                           }
                         }}
-                        className={`spring-bounce group relative flex cursor-pointer items-center gap-2 rounded-2xl border px-2.5 py-2 transition duration-300 hover:scale-[1.02] ${
+                        className={`spring-bounce group relative flex cursor-pointer items-center gap-1.5 rounded-2xl border px-2.5 py-2 transition duration-300 hover:scale-[1.02] ${
                           isActive
                             ? isDark
                               ? "border-white/25 bg-white/[0.09] text-white shadow-sm"
@@ -291,7 +326,7 @@ export default function SidebarRail({
                             : undefined
                         }
                       >
-                        <div className="flex min-w-0 flex-1 items-center gap-2.5 text-left">
+                        <div className="flex min-w-0 flex-1 items-center gap-2 text-left">
                           <MessageSquareIcon
                             size={14}
                             className={`shrink-0 ${
@@ -305,29 +340,110 @@ export default function SidebarRail({
                             }`}
                           />
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-xs font-medium">
-                              {chat.title}
-                            </p>
+                            {isEditing ? (
+                              <input
+                                ref={renameInputRef}
+                                type="text"
+                                value={editingTitle}
+                                maxLength={60}
+                                onClick={(e) => e.stopPropagation()}
+                                onChange={(e) => setEditingTitle(e.target.value)}
+                                onBlur={commitRename}
+                                onKeyDown={(e) => {
+                                  e.stopPropagation();
+                                  if (e.key === "Enter") {
+                                    e.preventDefault();
+                                    commitRename();
+                                  } else if (e.key === "Escape") {
+                                    e.preventDefault();
+                                    cancelRename();
+                                  }
+                                }}
+                                aria-label="Rename chat title"
+                                className={`w-full rounded-lg border px-1.5 py-0.5 text-xs font-medium outline-none ${
+                                  isDark
+                                    ? "border-sky-400/50 bg-zinc-900/90 text-white"
+                                    : "border-indigo-400 bg-white text-slate-900"
+                                }`}
+                              />
+                            ) : (
+                              <p className="truncate text-xs font-medium">
+                                {chat.title}
+                              </p>
+                            )}
                           </div>
                         </div>
 
-                        <AnimatedButton
-                          icon={Trash2Icon}
-                          iconSize={13}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setConfirmDeleteChat({
-                              id: chat.id,
-                              title: chat.title,
-                            });
-                          }}
-                          className={`spring-bounce inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg opacity-75 transition duration-200 hover:scale-110 active:scale-90 lg:opacity-0 lg:group-hover:opacity-100 ${
-                            isDark
-                              ? "text-zinc-400 hover:bg-rose-500/15 hover:text-rose-400"
-                              : "text-slate-500 hover:bg-rose-500/10 hover:text-rose-600"
-                          }`}
-                          aria-label={`Delete ${chat.title}`}
-                        />
+                        {isEditing ? (
+                          <div className="flex shrink-0 items-center gap-0.5">
+                            <AnimatedButton
+                              icon={CheckIcon}
+                              iconSize={13}
+                              onMouseDown={(e) => e.preventDefault()}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                commitRename();
+                              }}
+                              className={`spring-bounce inline-flex h-6 w-6 items-center justify-center rounded-lg transition duration-200 hover:scale-110 active:scale-90 ${
+                                isDark
+                                  ? "text-emerald-400 hover:bg-emerald-500/15"
+                                  : "text-emerald-600 hover:bg-emerald-500/10"
+                              }`}
+                              aria-label="Save chat name"
+                            />
+                            <AnimatedButton
+                              icon={XIcon}
+                              iconSize={13}
+                              onMouseDown={(e) => e.preventDefault()}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                cancelRename();
+                              }}
+                              className={`spring-bounce inline-flex h-6 w-6 items-center justify-center rounded-lg transition duration-200 hover:scale-110 active:scale-90 ${
+                                isDark
+                                  ? "text-zinc-400 hover:bg-white/10 hover:text-white"
+                                  : "text-slate-500 hover:bg-slate-200/70 hover:text-slate-900"
+                              }`}
+                              aria-label="Cancel rename"
+                            />
+                          </div>
+                        ) : (
+                          <div className="flex shrink-0 items-center gap-0.5 opacity-75 transition duration-200 lg:opacity-0 lg:group-hover:opacity-100">
+                            <AnimatedButton
+                              icon={PencilIcon}
+                              iconSize={12}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                startRename(chat);
+                              }}
+                              className={`spring-bounce inline-flex h-6 w-6 items-center justify-center rounded-lg transition duration-200 hover:scale-110 active:scale-90 ${
+                                isDark
+                                  ? "text-zinc-400 hover:bg-white/10 hover:text-white"
+                                  : "text-slate-500 hover:bg-slate-200/70 hover:text-slate-900"
+                              }`}
+                              aria-label={`Rename ${chat.title}`}
+                              title="Rename chat"
+                            />
+                            <AnimatedButton
+                              icon={Trash2Icon}
+                              iconSize={12}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setConfirmDeleteChat({
+                                  id: chat.id,
+                                  title: chat.title,
+                                });
+                              }}
+                              className={`spring-bounce inline-flex h-6 w-6 items-center justify-center rounded-lg transition duration-200 hover:scale-110 active:scale-90 ${
+                                isDark
+                                  ? "text-zinc-400 hover:bg-rose-500/15 hover:text-rose-400"
+                                  : "text-slate-500 hover:bg-rose-500/10 hover:text-rose-600"
+                              }`}
+                              aria-label={`Delete ${chat.title}`}
+                              title="Delete chat"
+                            />
+                          </div>
+                        )}
                       </div>
                     );
                   })

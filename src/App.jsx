@@ -397,6 +397,14 @@ export default function App() {
     setChats((prev) => prev.filter((c) => c.id !== chatId));
   };
 
+  const handleRenameChat = (chatId, newTitle) => {
+    const trimmed = newTitle.trim().replace(/\s+/g, " ");
+    if (!trimmed) return;
+    setChats((prev) =>
+      prev.map((c) => (c.id === chatId ? { ...c, title: trimmed } : c))
+    );
+  };
+
   const handleFileAttach = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -449,6 +457,7 @@ export default function App() {
             }}
             onNewSession={handleNewSession}
             onDeleteChat={handleDeleteChat}
+            onRenameChat={handleRenameChat}
             historyOpen={historyOpen}
             setHistoryOpen={setHistoryOpen}
             isBusy={isBusy}
@@ -486,15 +495,20 @@ export default function App() {
                     Hi there
                   </p>
 
-                  <h1
-                    className={`animate-pop-spring mt-1 mb-5 bg-gradient-to-r bg-clip-text text-2xl font-extrabold tracking-tight text-transparent sm:text-4xl ${
-                      isDark
-                        ? activeTheme.headingGradient
-                        : activeTheme.headingGradientLight
-                    }`}
-                    style={{ animationDelay: "110ms" }}
-                  >
-                    How can I help today?
+                  <h1 className="mt-1 mb-3.5 flex flex-wrap items-baseline justify-center gap-x-2 text-2xl font-extrabold tracking-tight sm:gap-x-2.5 sm:text-4xl">
+                    {["How", "can", "I", "help", "today?"].map((word, idx) => (
+                      <span
+                        key={word}
+                        className={`hero-word-spring inline-block bg-gradient-to-r bg-clip-text pb-1.5 leading-[1.22] text-transparent ${
+                          isDark
+                            ? activeTheme.headingGradient
+                            : activeTheme.headingGradientLight
+                        }`}
+                        style={{ animationDelay: `${110 + idx * 65}ms` }}
+                      >
+                        {word}
+                      </span>
+                    ))}
                   </h1>
 
                   {/* Centered 3D Glass Composer (LIX layout) */}

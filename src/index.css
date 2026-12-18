@@ -141,6 +141,28 @@
   animation: orbitSpin 1.1s linear infinite;
 }
 
+@keyframes heroWordSpring {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.86);
+    filter: blur(6px);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.hero-word-spring {
+  animation: heroWordSpring 0.56s cubic-bezier(0.22, 1.65, 0.45, 1) both;
+}
+
 /* 3D Robot Animations */
 @keyframes robotFloat {
   0%, 100% {
