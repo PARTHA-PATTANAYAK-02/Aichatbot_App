@@ -499,137 +499,223 @@ function NoviLogo({ size = 34 }) {
 }
 
 // ---------------------------------------------------------------------------
-// Interactive 3D Liquid-Chrome AI Core (EnergyOrb)
+// 3D Obsidian Glass Pod Bot with Recessed Dot-Matrix LED Face
 // ---------------------------------------------------------------------------
-function EnergyOrb({ size = "lg", isActive = false, theme, isDark }) {
-  const parallaxRef = useRef(null);
+function EnergyOrb({
+  size = "lg",
+  isActive = false,
+  isTyping = false,
+  typingTick = 0,
+  theme,
+  isDark,
+}) {
+  const stageRef = useRef(null);
+  const faceRef = useRef(null);
+  const [isHovered, setIsHovered] = useState(false);
   const isSmall = size === "sm";
 
   useEffect(() => {
     if (isSmall) return;
+    if (
+      typeof window !== "undefined" &&
+      !window.matchMedia("(pointer: fine)").matches
+    ) {
+      return;
+    }
+
     const handlePointerMove = (e) => {
-      const el = parallaxRef.current;
+      const el = stageRef.current;
       if (!el) return;
       const nx = e.clientX / Math.max(window.innerWidth, 1) - 0.5;
       const ny = e.clientY / Math.max(window.innerHeight, 1) - 0.5;
-      const rotY = nx * 24;
+      const rotY = nx * 28;
       const rotX = -ny * 24;
       el.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+
+      if (faceRef.current && !isTyping) {
+        const fx = nx * 10;
+        const fy = ny * 7;
+        faceRef.current.style.transform = `translate3d(${fx.toFixed(1)}px, ${fy.toFixed(1)}px, 18px)`;
+      }
     };
+
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     return () => window.removeEventListener("pointermove", handlePointerMove);
-  }, [isSmall]);
+  }, [isSmall, isTyping]);
 
-  return (
-    <div
-      className={`relative flex shrink-0 items-center justify-center select-none ${
-        isSmall ? "h-10 w-10" : "h-32 w-32 sm:h-36 sm:w-36"
-      }`}
-      aria-hidden="true"
-    >
-      {/* Reactive Ambient Bloom */}
-      <div
-        className={`spring-bounce absolute rounded-full transition-all duration-500 ${
-          isSmall ? "-inset-1 blur-md" : "-inset-5 blur-2xl"
-        } ${isActive ? "scale-120 opacity-100" : "scale-100 opacity-75"}`}
-        style={{
-          background: isDark ? theme.orbBloomDark : theme.orbBloomLight,
-        }}
-      />
+  // Attentive reaction when user is typing in the input box
+  useEffect(() => {
+    if (isSmall || !faceRef.current) return;
+    if (isTyping) {
+      const jitterX = typingTick % 2 === 0 ? -2 : 2;
+      faceRef.current.style.transform = `translate3d(${jitterX}px, 5px, 20px)`;
+    }
+  }, [isSmall, isTyping, typingTick]);
 
-      {/* 3D Parallax Stage */}
+  const showWink = isHovered || (isTyping && typingTick > 0 && typingTick % 6 === 0);
+
+  if (isSmall) {
+    return (
       <div
-        ref={parallaxRef}
-        className={`orb-3d-stage spring-bounce relative flex h-full w-full items-center justify-center transition-transform duration-300 ${
-          isActive ? "orb-active" : ""
+        className={`spring-bounce relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full select-none transition-transform duration-300 hover:scale-115 ${
+          isActive ? "robot-active" : ""
         }`}
+        style={{
+          background:
+            "radial-gradient(circle at 32% 24%, rgba(72, 96, 148, 0.36) 0%, #090d18 48%, #020307 84%, #151e36 100%)",
+          boxShadow: isDark
+            ? `inset 0 1px 2px rgba(255,255,255,0.22), inset 0 -4px 8px rgba(0,0,0,0.85), 0 0 14px -2px ${theme.beamColor1}55`
+            : `inset 0 1px 2px rgba(255,255,255,0.35), 0 6px 14px -4px rgba(15,23,42,0.35)`,
+          border: "1px solid rgba(255,255,255,0.14)",
+        }}
+        aria-hidden="true"
       >
-        {/* Outer Dashed Telemetry Ring */}
-        {!isSmall && (
-          <div
-            className="orb-telemetry-ring pointer-events-none absolute -inset-2 rounded-full border border-dashed"
-            style={{
-              borderColor: isDark ? "rgba(255,255,255,0.18)" : "rgba(15,23,42,0.16)",
-            }}
-          />
-        )}
-
-        {/* Rotating SVG Stardust Layer */}
-        {!isSmall && (
-          <svg
-            viewBox="0 0 220 220"
-            className="orb-stardust-layer pointer-events-none absolute -inset-4 h-[calc(100%+2rem)] w-[calc(100%+2rem)]"
-          >
-            <defs>
-              <radialGradient id="noviStarCyan" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="50%" stopColor="#22D3EE" />
-                <stop offset="100%" stopColor="transparent" />
-              </radialGradient>
-              <radialGradient id="noviStarGold" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#FFFBEB" />
-                <stop offset="50%" stopColor="#E7C66B" />
-                <stop offset="100%" stopColor="transparent" />
-              </radialGradient>
-            </defs>
-            <circle cx="30" cy="52" r="3.4" fill="url(#noviStarCyan)" className="novi-star s1" />
-            <circle cx="190" cy="48" r="2.8" fill="url(#noviStarGold)" className="novi-star s2" />
-            <circle cx="198" cy="148" r="3.2" fill="url(#noviStarCyan)" className="novi-star s3" />
-            <circle cx="44" cy="180" r="3.0" fill="url(#noviStarGold)" className="novi-star s4" />
-            <circle cx="110" cy="14" r="2.5" fill="url(#noviStarCyan)" className="novi-star s2" />
-            <circle cx="136" cy="202" r="2.8" fill="url(#noviStarGold)" className="novi-star s1" />
-          </svg>
-        )}
-
-        {/* 3 Gyroscopic 3D Orbital Rings */}
-        <div className="orb-gyro-container absolute inset-0">
-          <div
-            className="orb-gyro-ring ring-a"
-            style={{ borderColor: theme.ring1Color }}
-          >
-            <span className="orb-sat sat-cyan" />
-          </div>
-          <div
-            className="orb-gyro-ring ring-b"
-            style={{ borderColor: theme.ring2Color }}
-          >
-            <span className="orb-sat sat-gold" />
-          </div>
-          <div
-            className="orb-gyro-ring ring-c"
-            style={{ borderColor: theme.ring3Color }}
-          >
-            <span className="orb-sat sat-cyan" />
-          </div>
-        </div>
-
-        {/* Liquid-Chrome Morphing Sphere Core */}
         <div
-          className={`relative overflow-hidden ${
-            isSmall
-              ? "h-6 w-6 rounded-full"
-              : "orb-liquid-sphere h-18 w-18 sm:h-20 sm:w-20"
-          }`}
+          className="relative flex h-6 w-6 items-center justify-center overflow-hidden rounded-full"
           style={{
-            background: theme.orbCore,
-            boxShadow: isSmall
-              ? isDark
-                ? "inset -3px -4px 7px rgba(9,9,11,0.85), inset 1.5px 1.5px 4px rgba(255,255,255,0.85), 0 0 12px rgba(34,211,238,0.35)"
-                : "inset -3px -4px 7px rgba(15,23,42,0.65), inset 1.5px 1.5px 4px rgba(255,255,255,0.9), 0 4px 10px rgba(15,23,42,0.2)"
-              : isDark
-                ? "inset -10px -12px 22px rgba(9,9,11,0.88), inset 3px 3px 14px rgba(255,255,255,0.85), 0 0 28px rgba(34,211,238,0.3)"
-                : "inset -8px -10px 18px rgba(15,23,42,0.72), inset 3px 3px 12px rgba(255,255,255,0.9), 0 10px 24px rgba(15,23,42,0.22)",
-            border: "1px solid rgba(255, 255, 255, 0.45)",
+            background: `radial-gradient(circle at 62% 42%, ${theme.beamColor1}e0 0%, ${theme.beamColor2}aa 54%, rgba(6,10,20,0.92) 88%)`,
+            boxShadow: `0 0 10px ${theme.beamColor1}88`,
           }}
         >
           <div
-            className="absolute -top-0.5 left-1.5 rounded-full bg-white/80 blur-[1px]"
+            className="pointer-events-none absolute inset-0 rounded-full"
             style={{
-              width: "42%",
-              height: "24%",
-              transform: "rotate(-26deg)",
+              backgroundImage:
+                "radial-gradient(rgba(3, 6, 14, 0.7) 0.7px, transparent 0.7px)",
+              backgroundSize: "2px 2px",
             }}
           />
+          <div className="relative z-10 flex items-center gap-1.5">
+            <span className="robot-eye h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_5px_#fff]" />
+            <span className="robot-eye h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_5px_#fff]" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const typingTiltZ = isTyping ? (typingTick % 2 === 0 ? -3.5 : 3.5) : 0;
+
+  return (
+    <div
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className={`group relative flex h-36 w-36 cursor-pointer shrink-0 items-center justify-center select-none sm:h-40 sm:w-40 ${
+        isActive ? "robot-active" : ""
+      } ${isHovered ? "robot-hovered" : ""} ${isTyping ? "robot-typing" : ""}`}
+      aria-hidden="true"
+    >
+      {/* Seamless Ambient Aura (fades cleanly before edge) */}
+      <div
+        className={`spring-bounce pointer-events-none absolute -inset-10 rounded-full transition-[transform,opacity] duration-500 ${
+          isHovered || isActive || isTyping
+            ? "scale-115 opacity-100"
+            : "scale-100 opacity-75"
+        }`}
+        style={{
+          background: `radial-gradient(circle, ${theme.beamColor1}2e 0%, ${theme.beamColor2}1c 36%, transparent 66%)`,
+          willChange: "transform, opacity",
+        }}
+      />
+
+      {/* 3D Mouse-Rotating Stage */}
+      <div
+        ref={stageRef}
+        className="robot-3d-stage spring-bounce relative flex h-full w-full items-center justify-center transition-transform duration-200"
+      >
+        <div
+          className={`robot-float-wrap spring-bounce relative flex h-32 w-32 items-center justify-center rounded-full transition-transform duration-400 active:scale-90 sm:h-36 sm:w-36 ${
+            isHovered ? "-translate-y-3 scale-116" : "translate-y-0 scale-100"
+          }`}
+          style={{
+            transformStyle: "preserve-3d",
+            transform: isTyping
+              ? `translateY(3px) rotateX(-12deg) rotateZ(${typingTiltZ}deg) scale(1.08)`
+              : undefined,
+            background: isDark
+              ? `radial-gradient(circle at 34% 22%, rgba(84, 114, 174, 0.34) 0%, #0b101d 44%, #030408 82%, ${theme.beamColor2}28 100%)`
+              : `radial-gradient(circle at 34% 22%, rgba(110, 138, 198, 0.42) 0%, #0e1424 46%, #05070e 84%, ${theme.beamColor2}38 100%)`,
+            border: isHovered || isTyping
+              ? `1.5px solid ${theme.beamColor1}88`
+              : "1px solid rgba(255, 255, 255, 0.16)",
+            boxShadow: isDark
+              ? `0 24px 48px -12px rgba(0,0,0,0.92), inset 0 2px 6px rgba(165, 200, 255, 0.24), inset -6px -10px 22px rgba(0,0,0,0.88), 0 0 30px -6px ${theme.beamColor1}55`
+              : `0 22px 44px -14px rgba(15,23,42,0.45), inset 0 2px 6px rgba(200, 225, 255, 0.32), inset -6px -10px 22px rgba(0,0,0,0.85), 0 0 26px -6px ${theme.beamColor1}44`,
+          }}
+        >
+          {/* Curved Top-Left Glass Rim Specular Highlight */}
+          <div
+            className="pointer-events-none absolute top-2 left-4 h-10 w-20 rounded-full opacity-35"
+            style={{
+              background:
+                "linear-gradient(135deg, rgba(255,255,255,0.65) 0%, transparent 70%)",
+              transform: "rotate(-24deg)",
+            }}
+          />
+
+          {/* Circular Recessed Glowing Dot-Matrix Lens (zero square edges) */}
+          <div
+            ref={faceRef}
+            className="spring-bounce relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full transition-transform duration-200 sm:h-26 sm:w-26"
+            style={{
+              transform: "translate3d(0px, 0px, 18px)",
+              background: `radial-gradient(circle at 60% 42%, ${theme.beamColor1}ea 0%, ${theme.beamColor2}b8 42%, rgba(14, 22, 44, 0.7) 66%, transparent 82%)`,
+              boxShadow: `0 0 28px -4px ${theme.beamColor1}88`,
+            }}
+          >
+            {/* Micro Dot-Matrix LED Pixel Mask */}
+            <div
+              className="pointer-events-none absolute inset-0 rounded-full"
+              style={{
+                backgroundImage:
+                  "radial-gradient(rgba(3, 6, 14, 0.74) 0.95px, transparent 0.95px)",
+                backgroundSize: "2.8px 2.8px",
+                maskImage: "radial-gradient(circle, black 46%, transparent 76%)",
+                WebkitMaskImage:
+                  "radial-gradient(circle, black 46%, transparent 76%)",
+              }}
+            />
+
+            {/* Pure Glowing White Circular Eyes + Playful Wink on Hover */}
+            <svg
+              viewBox="0 0 56 30"
+              className="relative z-10 h-8 w-14 overflow-visible"
+              style={{
+                filter: `drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px ${theme.beamColor1})`,
+              }}
+            >
+              {/* Left Circular Eye */}
+              <g className="robot-eye" style={{ transformOrigin: "17px 15px" }}>
+                <circle
+                  cx="17"
+                  cy="15"
+                  r={isHovered ? "5.2" : isTyping ? "5.4" : "4.8"}
+                  fill="#FFFFFF"
+                />
+              </g>
+
+              {/* Right Circular Eye (or playful < wink on hover) */}
+              <g className="robot-eye" style={{ transformOrigin: "39px 15px" }}>
+                {showWink ? (
+                  <path
+                    d="M42.5 9.5 L35 15 L42.5 20.5"
+                    fill="none"
+                    stroke="#FFFFFF"
+                    strokeWidth="4.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                ) : (
+                  <circle
+                    cx="39"
+                    cy="15"
+                    r={isTyping ? "5.4" : "4.8"}
+                    fill="#FFFFFF"
+                  />
+                )}
+              </g>
+            </svg>
+          </div>
         </div>
       </div>
     </div>
@@ -993,12 +1079,13 @@ export default function App() {
   }, [accentKey]);
 
   useEffect(() => {
+    if (streamingMsgId) return;
     try {
       localStorage.setItem(STORAGE_CHATS_KEY, JSON.stringify(chats.slice(0, MAX_CHATS)));
     } catch {
       // Ignore storage failures
     }
-  }, [chats]);
+  }, [chats, streamingMsgId]);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -1098,7 +1185,7 @@ export default function App() {
     setStreamingMsgId(aiMsgId);
 
     let cursor = 0;
-    const step = Math.max(2, Math.ceil(fullText.length / 95));
+    const step = Math.max(4, Math.ceil(fullText.length / 45));
 
     streamTimerRef.current = setInterval(() => {
       cursor = Math.min(fullText.length, cursor + step);
@@ -1123,7 +1210,7 @@ export default function App() {
         streamTimerRef.current = null;
         setStreamingMsgId(null);
       }
-    }, 18);
+    }, 40);
   }, []);
 
   const runPrompt = async (promptText, overrideHistory = null, existingId = null) => {
@@ -1327,132 +1414,50 @@ export default function App() {
           animation: popSpring 0.56s cubic-bezier(0.22, 1.75, 0.45, 1) both;
         }
 
-        @keyframes liquidChromeMorph {
-          0%, 100% {
-            border-radius: 54% 46% 52% 48% / 48% 54% 46% 52%;
-            transform: scale(1) rotate(0deg);
-          }
-          33% {
-            border-radius: 46% 54% 48% 52% / 56% 44% 52% 48%;
-            transform: scale(1.04) rotate(120deg);
-          }
-          66% {
-            border-radius: 52% 48% 56% 44% / 46% 52% 48% 54%;
-            transform: scale(0.98) rotate(240deg);
-          }
+        @keyframes robotFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-7px); }
         }
-
-        @keyframes gyroRingA {
-          from { transform: rotateX(68deg) rotateY(16deg) rotateZ(0deg); }
-          to { transform: rotateX(68deg) rotateY(16deg) rotateZ(360deg); }
+        @keyframes robotShadowPulse {
+          0%, 100% { transform: scale(1); opacity: 0.7; }
+          50% { transform: scale(0.84); opacity: 0.4; }
         }
-        @keyframes gyroRingB {
-          from { transform: rotateX(-52deg) rotateY(58deg) rotateZ(0deg); }
-          to { transform: rotateX(-52deg) rotateY(58deg) rotateZ(-360deg); }
+        @keyframes robotEyeBlink {
+          0%, 44%, 48%, 100% { transform: scaleY(1); }
+          46% { transform: scaleY(0.12); }
         }
-        @keyframes gyroRingC {
-          from { transform: rotateX(22deg) rotateY(-64deg) rotateZ(0deg); }
-          to { transform: rotateX(22deg) rotateY(-64deg) rotateZ(360deg); }
-        }
-        @keyframes spinSlow {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-        @keyframes starTwinkle {
-          0%, 100% { opacity: 0.35; transform: scale(0.72); }
-          50% { opacity: 1; transform: scale(1.38); }
-        }
-        @keyframes gradBorderMove {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
+        @keyframes robotWaveBar {
+          0%, 100% { height: 4px; }
+          50% { height: 10px; }
         }
         @keyframes dotBounce {
           0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
           40% { transform: translateY(-5px); opacity: 1; }
         }
 
-        .orb-3d-stage,
-        .orb-gyro-container {
+        .robot-3d-stage {
           perspective: 1000px;
           transform-style: preserve-3d;
         }
-
-        .orb-liquid-sphere {
-          animation: liquidChromeMorph 8.5s ease-in-out infinite;
+        .robot-float-wrap {
+          animation: robotFloat 3.6s ease-in-out infinite;
+          will-change: transform;
         }
-        .orb-active .orb-liquid-sphere {
-          animation-duration: 2.4s;
+        .robot-hovered .robot-float-wrap {
+          animation-play-state: paused;
         }
-
-        .orb-gyro-ring {
-          position: absolute;
-          inset: 4%;
-          border-radius: 9999px;
-          border-width: 1.5px;
-          border-style: solid;
-          transform-style: preserve-3d;
+        .robot-shadow {
+          animation: robotShadowPulse 3.6s ease-in-out infinite;
         }
-        .orb-gyro-ring.ring-a {
-          animation: gyroRingA 10s linear infinite;
-        }
-        .orb-gyro-ring.ring-b {
-          inset: -2%;
-          animation: gyroRingB 13s linear infinite;
-        }
-        .orb-gyro-ring.ring-c {
-          inset: 10%;
-          animation: gyroRingC 8s linear infinite;
-        }
-
-        .orb-active .orb-gyro-ring.ring-a { animation-duration: 2.2s; }
-        .orb-active .orb-gyro-ring.ring-b { animation-duration: 2.8s; }
-        .orb-active .orb-gyro-ring.ring-c { animation-duration: 1.8s; }
-
-        .orb-sat {
-          position: absolute;
-          top: -3px;
-          left: 50%;
-          width: 6px;
-          height: 6px;
-          border-radius: 9999px;
-          transform: translateX(-50%);
-        }
-        .sat-cyan {
-          background: #22d3ee;
-          box-shadow: 0 0 12px #22d3ee;
-        }
-        .sat-gold {
-          background: #e7c66b;
-          box-shadow: 0 0 12px #e7c66b;
-        }
-
-        .orb-telemetry-ring {
-          animation: spinSlow 24s linear infinite reverse;
-        }
-        .orb-active .orb-telemetry-ring {
-          animation-duration: 7s;
-        }
-
-        .orb-stardust-layer {
-          animation: spinSlow 28s linear infinite;
-        }
-        .orb-active .orb-stardust-layer {
-          animation-duration: 9s;
-        }
-
-        .novi-star {
-          transform-box: fill-box;
+        .robot-eye {
+          animation: robotEyeBlink 4.2s ease-in-out infinite;
           transform-origin: center;
-          animation: starTwinkle 2.5s ease-in-out infinite;
         }
-        .novi-star.s2 { animation-delay: 0.6s; }
-        .novi-star.s3 { animation-delay: 1.3s; }
-        .novi-star.s4 { animation-delay: 1.9s; }
-
-        .novi-grad-border {
-          background-size: 240% 240%;
-          animation: gradBorderMove 5s ease infinite;
+        .robot-active .robot-eye {
+          animation-duration: 1.3s;
+        }
+        .robot-wave-bar {
+          animation: robotWaveBar 0.55s ease-in-out infinite;
         }
 
         .novi-dot {
@@ -1473,17 +1478,13 @@ export default function App() {
         @keyframes charGlowBounce {
           0% {
             opacity: 0;
-            transform: translateY(10px) scale(0.55);
-            text-shadow: 0 0 16px var(--char-glow, #22d3ee), 0 0 8px var(--char-glow, #22d3ee);
+            transform: translateY(3px) scale(0.9);
+            text-shadow: 0 0 8px var(--char-glow, #22d3ee);
           }
-          55% {
+          60% {
             opacity: 1;
-            transform: translateY(-4px) scale(1.24);
-            text-shadow: 0 0 14px var(--char-glow, #22d3ee);
-          }
-          80% {
-            transform: translateY(1.5px) scale(0.96);
-            text-shadow: 0 0 6px var(--char-glow, #22d3ee);
+            transform: translateY(-1px) scale(1.04);
+            text-shadow: 0 0 5px var(--char-glow, #22d3ee);
           }
           100% {
             opacity: 1;
@@ -1492,7 +1493,7 @@ export default function App() {
           }
         }
         .char-glow-bounce {
-          animation: charGlowBounce 0.34s cubic-bezier(0.22, 1.85, 0.45, 1) both;
+          animation: charGlowBounce 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
         }
         .input-sync-font {
           font-kerning: none;
@@ -1531,17 +1532,17 @@ export default function App() {
         }
       `}</style>
 
-      {/* Ambient Radial Aurora Glows + 42px Spatial Grid Overlay */}
+      {/* Ambient Radial Aurora Glows + 42px Spatial Grid Overlay (pure radial-gradient — zero expensive blur filter) */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
         <div
-          className="spring-bounce absolute -top-36 left-1/2 h-[440px] w-[760px] -translate-x-1/2 rounded-full blur-[120px] transition-all duration-700"
+          className="spring-bounce absolute -top-44 left-1/2 h-[560px] w-[960px] -translate-x-1/2 transition-opacity duration-700"
           style={{
             background: isDark ? activeTheme.auroraTopDark : activeTheme.auroraTopLight,
             opacity: isOrbActive ? 1 : 0.78,
           }}
         />
         <div
-          className="spring-bounce absolute -bottom-44 left-1/3 h-[380px] w-[660px] rounded-full blur-[120px] transition-all duration-700"
+          className="spring-bounce absolute -bottom-52 left-1/3 h-[500px] w-[860px] transition-opacity duration-700"
           style={{
             background: isDark ? activeTheme.auroraBottomDark : activeTheme.auroraBottomLight,
           }}
@@ -1624,7 +1625,7 @@ export default function App() {
         <>
           {/* Floating Re-Open Button (top-4 left-4 when sidebar collapsed or on mobile) */}
           <div
-            className={`spring-bounce fixed top-4 left-4 z-30 transition-all duration-300 ${
+            className={`spring-bounce fixed top-4 left-4 z-30 transition-[transform,opacity] duration-300 ${
               sidebarOpen
                 ? "pointer-events-none scale-75 opacity-0 lg:pointer-events-none"
                 : "animate-pop-spring scale-100 opacity-100"
@@ -1634,18 +1635,18 @@ export default function App() {
               icon={MenuIcon}
               iconSize={19}
               onClick={() => setSidebarOpen(true)}
-              className={`spring-bounce inline-flex h-10 w-10 items-center justify-center rounded-2xl border backdrop-blur-2xl transition duration-300 hover:scale-110 active:scale-95 ${
+              className={`spring-bounce inline-flex h-10 w-10 items-center justify-center rounded-2xl border backdrop-blur-md lg:backdrop-blur-xl transition-transform duration-300 hover:scale-110 active:scale-95 ${
                 isDark
-                  ? "border-white/12 bg-zinc-950/50 text-zinc-100 shadow-lg hover:border-white/25"
-                  : "border-slate-300/80 bg-white/70 text-slate-900 shadow-md hover:border-slate-400"
+                  ? "border-white/12 bg-zinc-950/60 text-zinc-100 shadow-lg hover:border-white/25"
+                  : "border-slate-300/80 bg-white/75 text-slate-900 shadow-md hover:border-slate-400"
               }`}
               aria-label="Open Novi sidebar"
             />
           </div>
 
-          {/* Mobile Backdrop */}
+          {/* Mobile Backdrop (no full-screen blur filter for smooth 60fps mobile drawer) */}
           <div
-            className={`fixed inset-0 z-30 bg-black/50 backdrop-blur-xs transition-opacity duration-300 lg:hidden ${
+            className={`fixed inset-0 z-30 bg-black/55 transition-opacity duration-300 lg:hidden ${
               sidebarOpen
                 ? "pointer-events-auto opacity-100"
                 : "pointer-events-none opacity-0"
@@ -1655,7 +1656,7 @@ export default function App() {
 
           {/* Detached Floating Glass Sidebar */}
           <aside
-            className={`spring-bounce fixed inset-y-0 left-0 z-40 my-3 ml-3 flex w-72 flex-col rounded-3xl border p-4 backdrop-blur-2xl transition-all duration-500 lg:relative lg:inset-auto ${
+            className={`spring-bounce fixed inset-y-0 left-0 z-40 my-3 ml-3 flex w-72 flex-col rounded-3xl border p-4 backdrop-blur-md lg:backdrop-blur-2xl transition-[transform,opacity] duration-400 lg:relative lg:inset-auto lg:transition-all lg:duration-500 ${
               sidebarOpen
                 ? "translate-x-0 scale-100 opacity-100"
                 : "pointer-events-none -translate-x-[120%] scale-95 opacity-100 lg:ml-0 lg:w-0 lg:overflow-hidden lg:border-0 lg:p-0 lg:opacity-0"
@@ -1822,7 +1823,7 @@ export default function App() {
         <div ref={profileBoxRef} className="relative mt-3 pt-2">
           {profileOpen && (
             <div
-              className={`animate-pop-spring absolute right-0 bottom-full left-0 z-50 mb-2.5 rounded-2xl border p-3.5 backdrop-blur-2xl ${
+              className={`animate-pop-spring absolute right-0 bottom-full left-0 z-50 mb-2.5 rounded-2xl border p-3.5 backdrop-blur-md lg:backdrop-blur-xl ${
                 isDark
                   ? "border-white/15 bg-zinc-950/75 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.9)]"
                   : "border-slate-300/80 bg-white/80 shadow-[0_20px_45px_-12px_rgba(15,23,42,0.18)]"
@@ -1997,7 +1998,7 @@ export default function App() {
 
       {/* Full-Bleed Main Workspace (No Top Bar, Balanced Side Margins) */}
       <main
-        className={`relative z-10 flex min-w-0 flex-1 flex-col transition-all duration-300 ${
+        className={`relative z-10 flex min-w-0 flex-1 flex-col transition-[padding] duration-300 ${
           sidebarOpen ? "px-4 sm:px-8" : "px-4 sm:px-10 lg:px-16"
         }`}
       >
@@ -2009,6 +2010,8 @@ export default function App() {
                 <EnergyOrb
                   size="lg"
                   isActive={isOrbActive}
+                  isTyping={isTyping}
+                  typingTick={input.length}
                   theme={activeTheme}
                   isDark={isDark}
                 />
@@ -2082,7 +2085,7 @@ export default function App() {
                       style={{ backgroundImage: activeTheme.borderGradient }}
                     >
                       <div
-                        className={`rounded-[calc(1.5rem-1px)] rounded-br-[5px] px-4 py-3 backdrop-blur-2xl ${
+                        className={`rounded-[calc(1.5rem-1px)] rounded-br-[5px] px-4 py-3 backdrop-blur-md lg:backdrop-blur-xl ${
                           isDark ? "text-zinc-100" : "text-slate-900"
                         }`}
                         style={{
@@ -2125,7 +2128,7 @@ export default function App() {
                   /* Redesigned Editorial AI Response Box */
                   <div key={msg.id} className="animate-pop-spring flex justify-start">
                     <div
-                      className={`w-full overflow-hidden rounded-3xl rounded-tl-md border backdrop-blur-2xl ${
+                      className={`w-full overflow-hidden rounded-3xl rounded-tl-md border backdrop-blur-md lg:backdrop-blur-xl ${
                         isDark
                           ? "border-white/12 text-zinc-100 shadow-[0_22px_52px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.07)]"
                           : "border-slate-300/80 text-slate-900 shadow-[0_18px_42px_-14px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,1)]"
@@ -2266,7 +2269,7 @@ export default function App() {
                     isDark={isDark}
                   />
                   <div
-                    className={`inline-flex items-center gap-3 rounded-2xl border px-4 py-3 backdrop-blur-2xl ${
+                    className={`inline-flex items-center gap-3 rounded-2xl border px-4 py-3 backdrop-blur-md lg:backdrop-blur-xl ${
                       isDark
                         ? "border-white/10 bg-zinc-900/80 text-zinc-100"
                         : "border-slate-200 bg-white/95 text-slate-900 shadow-sm"
@@ -2292,7 +2295,7 @@ export default function App() {
 
       {/* Floating Pill-Shaped Input Dock (aligned dynamically with sidebar state) */}
       <div
-        className={`spring-bounce pointer-events-none fixed inset-x-0 bottom-0 z-20 flex justify-center px-4 pt-10 pb-4 transition-all duration-500 ${
+        className={`spring-bounce pointer-events-none fixed inset-x-0 bottom-0 z-20 flex justify-center px-4 pt-10 pb-4 transition-[padding] duration-500 ${
           sidebarOpen ? "sm:px-8 lg:pl-[19.5rem]" : "sm:px-10 lg:px-16"
         }`}
         style={{
@@ -2328,7 +2331,7 @@ export default function App() {
           {/* Clean Frosted Pill Input Dock with Focus Border Glow */}
           <div
             style={{ "--focus-glow": activeTheme.beamColor1 }}
-            className={`input-pill-box flex items-end gap-2 rounded-[28px] border px-3 py-2 backdrop-blur-2xl transition-all duration-300 ${
+            className={`input-pill-box flex items-end gap-2 rounded-[28px] border px-3 py-2 backdrop-blur-md lg:backdrop-blur-xl transition-[border-color,box-shadow] duration-300 ${
               isDark
                 ? "border-white/15 bg-zinc-950/75 shadow-[0_14px_38px_-10px_rgba(0,0,0,0.65)]"
                 : "border-slate-300/90 bg-white/85 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)]"
